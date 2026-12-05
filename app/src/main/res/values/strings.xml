@@ -1,5 +1,14 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Screen Info</string>
 
     <string name="density_number">(%s)</string>
+
+    <string name="panel_ppi_label">Panel:</string>
+    <string name="panel_ppi" tools:ignore="PluralsCandidate">~ %d ppi (approx.)</string>
+
+    <string name="mode_hint">Tap anywhere to toggle the system bars.\nThe dimensions show the area available to the app.</string>
+    <string name="mode_state_bars_hidden">Now: full screen, system bars hidden</string>
+    <string name="mode_state_bars_visible">Now: system bars visible</string>
+    <string name="mode_state_status_bar_hidden">Now: status bar hidden, navigation bar visible</string>
+    <string name="mode_state_navigation_bar_hidden">Now: status bar visible, navigation bar hidden</string>
 </resources>

@@ -1,0 +1,11 @@
+[versions]
+agp = "9.5.3"
+androidx-appcompat = "1.8.0"
+androidx-core = "1.19.1"
+
+[libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
+androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

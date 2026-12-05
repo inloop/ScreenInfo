@@ -4,21 +4,33 @@ Android screen info tool for developers.
 Heavily inspired by very useful, but unfortunately no longer supported app [CB Screen Resolution][1].
 
 This application:
-- displays screen resolution (width and height) in DPI (Device Independent Pixels) and physical pixels,
+- displays the screen resolution (width and height) in dp (density-independent pixels) and physical pixels, drawn as dimension lines with arrows,
 - displays size, density, orientation and aspect ratio screen characteristics (see [Supporting Multiple Screens][2]),
-- show/hide status bar and navigation bar by clicking to screen field,
-- show/hide action bar,
+- displays the physical screen size (diagonal) in inches and centimeters,
+- displays the approximate pixel density of the panel (ppi) at its native resolution, comparable with the value in device specifications,
+- shows/hides the status bar and navigation bar by tapping the screen and displays the current state; the dimensions always show the area available to the app (with hidden bars including the display cutout area),
+- shows/hides the toolbar,
 - reacts to orientation changes,
-- displays screen physical size in inches and centimeters.
-- displays 3 text sizes preview (20sp, 16sp, 12sp)
+- displays 3 text sizes preview (20sp, 16sp, 12sp).
 
 ![][3]
 ![][7]
 ![][8]
 
+## Requirements
+
+Android 6.0 (API 23) or newer.
+
+## Build
+
+    ./gradlew assembleDebug    # build the debug APK
+    ./gradlew installDebug     # install it on a connected device
+
+Requires JDK 21 (e.g. the JetBrains Runtime bundled with Android Studio) and the Android SDK platform 37.
+
 ## Developed By
 
-Miroslav Michalec <michalec@inloop.eu>
+Miroslav Michalec <michalec.miroslav@gmail.com>
 
 [Inloop apps][5] on Google Play Store
 
@@ -26,7 +38,7 @@ Inloop [Android tools & libs][6]
 
 ## License
 
-    Copyright 2015 Inloop
+    Copyright 2015,2026 Miroslav Michalec
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
