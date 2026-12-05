@@ -31,3 +31,13 @@ proguard/
 *.ipr
 *.iws
 .idea/
+
+# Kotlin compiler data (AGP 9)
+.kotlin/
+
+# Android Studio captures
+captures/
+.externalNativeBuild/
+
+# macOS
+.DS_Store

@@ -1,64 +1,112 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/primary_background"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <eu.inloop.screeninfo.WidthBox
-        android:id="@+id/fullscreen_content"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        android:visibility="gone" />
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <eu.inloop.screeninfo.WidthBox
+            android:id="@+id/fullscreen_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:id="@+id/info_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:layout_marginTop="@dimen/screen_margin_top"
-                android:layout_marginLeft="@dimen/screen_margin_left"
-                android:background="@color/greenSemitransparent"
-                android:gravity="center">
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="@dimen/screen_margin_top"
+                    android:layout_marginLeft="@dimen/screen_margin_left"
+                    android:background="@color/greenSemitransparent"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="100&#160;dp"
+                        android:maxLines="1"
+                        android:textColor="@color/primary_background"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="100px"
+                    android:layout_height="100px"
+                    android:layout_marginTop="@dimen/screen_margin_top"
+                    android:layout_marginLeft="@dimen/screen_margin_left"
+                    android:background="@color/greenSemitransparent"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="100&#160;px"
+                        android:textSize="@dimen/px_box_text_size"
+                        android:maxLines="1"
+                        android:textColor="@color/primary_background"
+                        android:textAlignment="center"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <include layout="@layout/info_layout" />
+
+            <!-- free area below the info texts, kept clear of the dimension lines and their labels -->
+            <LinearLayout
+                android:id="@+id/mode_info"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="@dimen/mode_info_margin"
+                android:layout_marginRight="@dimen/mode_info_margin"
+                android:layout_marginBottom="@dimen/mode_info_margin"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="100&#160;dp"
-                    android:maxLines="1"
-                    android:textColor="@color/primary_background"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="100px"
-                android:layout_height="100px"
-                android:layout_marginTop="@dimen/screen_margin_top"
-                android:layout_marginLeft="@dimen/screen_margin_left"
-                android:background="@color/greenSemitransparent"
-                android:gravity="center">
+                    android:gravity="center"
+                    android:text="@string/mode_hint"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="14sp" />
 
                 <TextView
+                    android:id="@+id/mode_state"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="100&#160;px"
-                    android:textSize="@dimen/px_box_text_size"
-                    android:maxLines="1"
-                    android:textColor="@color/primary_background"
-                    android:textAlignment="center"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="@color/primary_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="@string/mode_state_bars_hidden" />
             </LinearLayout>
+
         </LinearLayout>
+    </FrameLayout>
 
-        <include layout="@layout/info_layout" />
-
-    </LinearLayout>
-
-</FrameLayout>
-
+</LinearLayout>

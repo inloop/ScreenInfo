@@ -110,20 +110,38 @@
         android:text="5"
         android:textStyle="bold" />
 
-    <CheckBox
-        android:id="@+id/toggleAB"
+    <TextView
+        android:id="@+id/panelPpiLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/diagonal"
+        android:layout_below="@id/diagonalLabel"
+        android:layout_alignRight="@id/aspectlabel"
+        android:text="@string/panel_ppi_label"
+        android:textColor="@android:color/black" />
+
+    <TextView
+        android:id="@+id/panelPpi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@id/aspect"
+        android:layout_alignTop="@id/panelPpiLabel"
+        android:textStyle="bold"
+        tools:text="~ 494 ppi (approx.)" />
+
+    <CheckBox
+        android:id="@+id/toggleToolbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/panelPpiLabel"
         android:layout_marginTop="14dp"
-        android:text="Action Bar" />
+        android:text="Toolbar" />
 
 
     <TextView
         android:id="@+id/text20sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/toggleAB"
+        android:layout_below="@id/toggleToolbar"
         android:layout_marginTop="14dp"
         android:textSize="20sp"
         android:text="This is 20sp text."
